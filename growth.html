@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Growth Engine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Orbitron',sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow-x:hidden;
+    position:relative;
+
+    background:
+    radial-gradient(circle at 20% 20%, #4f46e5 0%, transparent 20%),
+    radial-gradient(circle at 80% 40%, #06b6d4 0%, transparent 25%),
+    radial-gradient(circle at 50% 90%, #9333ea 0%, transparent 30%),
+    #050816;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:radial-gradient(white 1px, transparent 1px);
+    background-size:50px 50px;
+    opacity:.15;
+    animation:starsMove 80s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes starsMove{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-1000px);
+    }
+}
+
+.orb{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:-1;
+}
+
+.orb1{
+    width:300px;
+    height:300px;
+    background:#00eaff;
+    top:10%;
+    left:5%;
+    animation:float 10s infinite alternate;
+}
+
+.orb2{
+    width:350px;
+    height:350px;
+    background:#7c3aed;
+    right:5%;
+    top:40%;
+    animation:float 12s infinite alternate;
+}
+
+.orb3{
+    width:250px;
+    height:250px;
+    background:#00ffcc;
+    bottom:5%;
+    left:40%;
+    animation:float 15s infinite alternate;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0px);
+    }
+    to{
+        transform:translateY(60px);
+    }
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:25px;
+    padding:35px;
+
+    box-shadow:
+    0 0 30px rgba(0,255,255,.15),
+    0 0 60px rgba(138,43,226,.15);
+
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.logo{
+    text-align:center;
+    color:#00eaff;
+    font-size:14px;
+    letter-spacing:4px;
+    margin-bottom:15px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:2.2rem;
+
+    background:linear-gradient(
+        90deg,
+        #00f5ff,
+        #9d4edd,
+        #00f5ff
+    );
+
+    background-size:300%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    animation:glowText 6s infinite linear;
+}
+
+@keyframes glowText{
+    from{
+        background-position:0%;
+    }
+    to{
+        background-position:300%;
+    }
+}
+
+label{
+    color:#b9dfff;
+    font-size:14px;
+    display:block;
+    margin-bottom:8px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:18px;
+
+    background:rgba(255,255,255,.05);
+    color:white;
+
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:12px;
+
+    outline:none;
+    transition:.3s;
+}
+
+input:focus{
+    border-color:#00eaff;
+    box-shadow:0 0 20px rgba(0,234,255,.4);
+}
+
+button{
+    width:100%;
+    padding:15px;
+
+    border:none;
+    border-radius:15px;
+
+    background:linear-gradient(
+        90deg,
+        #00eaff,
+        #7c3aed,
+        #00eaff
+    );
+
+    background-size:300%;
+
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+    animation:gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove{
+    from{
+        background-position:0%;
+    }
+    to{
+        background-position:300%;
+    }
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 25px #00eaff;
+}
+
+.result{
+    margin-top:25px;
+}
+
+#finalResult{
+    color:#00ffcc;
+    text-align:center;
+
+    padding:15px;
+    border-radius:15px;
+
+    background:rgba(0,255,255,.08);
+
+    box-shadow:0 0 20px rgba(0,255,255,.2);
+
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.02);
+    }
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+th{
+    background:linear-gradient(
+        90deg,
+        #00eaff,
+        #7c3aed
+    );
+    color:white;
+}
+
+th,td{
+    padding:14px;
+    text-align:center;
+}
+
+td{
+    color:#d9f8ff;
+    background:rgba(255,255,255,.03);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+tr{
+    transition:.3s;
+}
+
+tr:hover{
+    background:rgba(0,255,255,.08);
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#8ecfff;
+    font-size:12px;
+    letter-spacing:2px;
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="container">
+
+    <div class="logo">🚀 CRYPTO GROWTH ENGINE</div>
+
+    <h1>Growth Formula Calculator</h1>
+
+    <label>Initial Value (n₀)</label>
+    <input type="number" id="n0" value="1000">
+
+    <label>Percentage Increase (%)</label>
+    <input type="number" id="p" value="180">
+
+    <label>Iteration Number (m)</label>
+    <input type="number" id="m" value="5">
+
+    <button onclick="calculate()">CALCULATE GROWTH</button>
+
+    <div class="result">
+        <h2 id="finalResult"></h2>
+        <div id="tableContainer"></div>
+    </div>
+
+    <div class="footer">
+        🌌 COMPOUND GROWTH • FUTURE VALUE • CRYPTO STYLE
+    </div>
+
+</div>
+
+<script>
+function calculate() {
+
+    const n0 = parseFloat(document.getElementById("n0").value);
+    const p = parseFloat(document.getElementById("p").value);
+    const m = parseInt(document.getElementById("m").value);
+
+    if(isNaN(n0) || isNaN(p) || isNaN(m)){
+        alert("Please enter valid values.");
+        return;
+    }
+
+    const ratio = 1 + (p / 100);
+
+    const finalValue = n0 * Math.pow(ratio, m);
+
+    document.getElementById("finalResult").innerHTML =
+        `🚀 Final Value: n<sub>${m}</sub> = ${finalValue.toLocaleString(undefined,{
+            maximumFractionDigits:4
+        })}`;
+
+    let table = `
+    <table>
+        <tr>
+            <th>Iteration</th>
+            <th>Growth Value</th>
+        </tr>
+    `;
+
+    for(let i=0;i<=m;i++){
+
+        const value = n0 * Math.pow(ratio,i);
+
+        table += `
+        <tr>
+            <td>n${i}</td>
+            <td>${value.toLocaleString(undefined,{
+                maximumFractionDigits:4
+            })}</td>
+        </tr>
+        `;
+    }
+
+    table += "</table>";
+
+    document.getElementById("tableContainer").innerHTML = table;
+}
+</script>
+
+</body>
+</html>
+
